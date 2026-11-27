@@ -34,7 +34,7 @@ let t = translator(state.lang);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const locale = () => (state.lang === 'bg' ? 'bg-BG' : 'en-GB');
 const int = (n) => new Intl.NumberFormat(locale(), { maximumFractionDigits: 0, useGrouping: 'always' }).format(n);
-const money = (n) => new Intl.NumberFormat(locale(), { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' }).format(n);
+const money = (n) => new Intl.NumberFormat(locale(), { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' }).format(n) + '\u00a0€';
 const groupName = (g) => g || t('noGroup');
 
 const groupColors = (groups) => new Map(groups.map((g, i) => [g.name, i % 8]));
@@ -190,7 +190,7 @@ function renderReport() {
   el.innerHTML = `
     <section class="frame" aria-label="${esc(t('total'))}">
       <p class="subtitle">
-        <span class="amount">${money(report.totals.price)} €</span>
+        <span class="amount">${money(report.totals.price)}</span>
         <span class="line">${esc(frameLine(report, translators))}</span>
       </p>
     </section>
@@ -256,7 +256,7 @@ function groupHtml(g, index, report, colors) {
     <div class="group" id="grp-${index}">
       <h3><i class="dot g${c}"></i>${esc(groupName(g.name))}
         <span class="chip">${int(g.files)} ${esc(t('files').toLowerCase())}</span>
-        <span class="chip strong">${money(g.price)} €</span></h3>
+        <span class="chip strong">${money(g.price)}</span></h3>
       <div class="scroll"><table class="data files">
         <thead><tr>
           <th class="inc" title="${esc(t('include'))}"><span class="sr">${esc(t('include'))}</span></th>
