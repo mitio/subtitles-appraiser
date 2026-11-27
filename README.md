@@ -4,7 +4,7 @@ Works out what subtitle translations cost, priced by character count. Drop archi
 
 Everything runs in the browser. Files are never uploaded.
 
-**Live:** https://mitio.github.io/subtitles-appraiser/
+**Live:** https://ddimitrov.name/subtitles-appraiser/
 
 ## How it counts
 
