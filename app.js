@@ -16,7 +16,7 @@ const params = new URLSearchParams(location.search);
 const state = {
   lang: params.get('lang') || store.get('lang') || 'bg',
   settings: {
-    price: parseFloat(params.get('price') ?? store.get('price') ?? '0.28'),
+    price: parseFloat(params.get('price') ?? store.get('priceEur') ?? '0.15'),
     unit: parseInt(params.get('unit') ?? store.get('unit') ?? '72', 10),
     stripMarkup: (params.get('markup') ?? store.get('markup') ?? 'strip') !== 'count',
   },
@@ -103,7 +103,7 @@ function setupSettings() {
   strip.checked = state.settings.stripMarkup;
   const update = () => {
     const p = parseFloat(price.value), u = parseInt(unit.value, 10);
-    if (Number.isFinite(p) && p >= 0) { state.settings.price = p; store.set('price', String(p)); }
+    if (Number.isFinite(p) && p >= 0) { state.settings.price = p; store.set('priceEur', String(p)); }
     if (Number.isFinite(u) && u > 0) { state.settings.unit = u; store.set('unit', String(u)); }
     state.settings.stripMarkup = strip.checked;
     store.set('markup', strip.checked ? 'strip' : 'count');
@@ -190,7 +190,7 @@ function renderReport() {
   el.innerHTML = `
     <section class="frame" aria-label="${esc(t('total'))}">
       <p class="subtitle">
-        <span class="amount">${money(report.totals.price)}</span>
+        <span class="amount">${money(report.totals.price)} €</span>
         <span class="line">${esc(frameLine(report, translators))}</span>
       </p>
     </section>
@@ -256,7 +256,7 @@ function groupHtml(g, index, report, colors) {
     <div class="group" id="grp-${index}">
       <h3><i class="dot g${c}"></i>${esc(groupName(g.name))}
         <span class="chip">${int(g.files)} ${esc(t('files').toLowerCase())}</span>
-        <span class="chip strong">${money(g.price)}</span></h3>
+        <span class="chip strong">${money(g.price)} €</span></h3>
       <div class="scroll"><table class="data files">
         <thead><tr>
           <th class="inc" title="${esc(t('include'))}"><span class="sr">${esc(t('include'))}</span></th>

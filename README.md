@@ -9,7 +9,7 @@ Everything runs in the browser. Files are never uploaded.
 ## How it counts
 
 - Every character of each subtitle's text counts, spaces included. Cue numbers and timecodes don't. The lines of a cue are joined with no separator.
-- Price per file = characters × price ÷ characters-per-unit (default 0.28 per 72 characters), rounded to 2 decimals. Totals are the sum of the files.
+- Price per file = characters × price ÷ characters-per-unit (default €0.15 per 72 characters), rounded to 2 decimals. Totals are the sum of the files.
 - Formatting tags (`<i>`, `<font …>`, `{\an8}`) are left out by default. Untick "Ignore formatting tags" to count them, as the old `count-subs.php` did.
 - With tags counted, `.srt` results match `count-subs.php` exactly.
 - The encoding is detected per file: UTF-8/16 with or without BOM, CP1251, KOI8-R, ISO-8859-5 or CP866.
@@ -23,7 +23,7 @@ Everything runs in the browser. Files are never uploaded.
   - files the old script would have counted differently
 - Untick a row to leave it out of the totals and the downloads.
 
-You can preset the settings in the URL: `?price=0.28&unit=72&markup=count&lang=en`.
+You can preset the settings in the URL: `?price=0.15&unit=72&markup=count&lang=en`.
 
 ## Development
 
